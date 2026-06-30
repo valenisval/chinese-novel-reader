@@ -165,43 +165,87 @@
         }
 
         .text-content {
-            line-height: 2;
+            line-height: 2.5;
             font-size: 1.1em;
             color: #333;
         }
 
-        .character {
-            position: relative;
-            display: inline-block;
-            margin: 0 2px;
-            padding: 5px 3px;
-            transition: all 0.2s ease;
+        .paragraph-group {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
         }
 
-        .character:hover {
-            background: #fff4e6;
+        .hanzi-line {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+            line-height: 1.8;
+            letter-spacing: 2px;
+        }
+
+        .hanzi-char {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            padding: 5px;
+            transition: all 0.2s ease;
             border-radius: 3px;
         }
 
-        .hanzi {
-            font-size: 1.2em;
-            font-weight: 500;
-            color: #667eea;
-            display: block;
-        }
-
-        .pinyin {
-            font-size: 0.8em;
+        .hanzi-char:hover {
+            background: #fff4e6;
             color: #e67e22;
-            display: block;
-            line-height: 1.2;
         }
 
-        .translation {
-            font-size: 0.75em;
+        .pinyin-line {
+            font-size: 0.9em;
+            color: #e67e22;
+            margin-bottom: 8px;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .translation-line {
+            font-size: 0.95em;
             color: #27ae60;
+            margin-bottom: 15px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .tooltip {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            z-index: 1000;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+        }
+
+        .hanzi-char:hover .tooltip {
             display: block;
-            line-height: 1.1;
         }
 
         .view-mode {
@@ -211,7 +255,7 @@
         }
 
         .view-mode button {
-            padding: 8px 12px;
+            padding: 10px 15px;
             border: 2px solid #667eea;
             background: white;
             color: #667eea;
@@ -219,19 +263,12 @@
             border-radius: 4px;
             font-size: 0.9em;
             transition: all 0.3s ease;
+            font-weight: 600;
         }
 
         .view-mode button.active {
             background: #667eea;
             color: white;
-        }
-
-        .section-divider {
-            margin: 20px 0;
-            padding: 15px;
-            background: #f0f4ff;
-            border-left: 3px solid #667eea;
-            border-radius: 3px;
         }
 
         .empty-state {
@@ -277,7 +314,7 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 80px;
+            min-height: 120px;
         }
 
         .btn-primary {
@@ -325,6 +362,23 @@
             margin-top: 5px;
         }
 
+        .format-info {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+
+        .format-info code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
         @media (max-width: 768px) {
             .main-content {
                 grid-template-columns: 1fr;
@@ -343,6 +397,10 @@
             .content-area {
                 max-height: none;
             }
+
+            .hanzi-line {
+                font-size: 1.5em;
+            }
         }
     </style>
 </head>
@@ -350,7 +408,7 @@
     <div class="container">
         <header>
             <h1>📚 Chinese Novel Reader</h1>
-            <p>Learn Chinese while reading engaging stories - with Hanzi, Pinyin & Translations</p>
+            <p>Learn Chinese with Hanzi, Pinyin & Translations</p>
         </header>
 
         <div class="main-content">
@@ -387,7 +445,7 @@
                 this.novels = this.loadData();
                 this.currentNovel = null;
                 this.currentChapter = null;
-                this.viewMode = 'full';
+                this.viewMode = 'full'; // 'full', 'hanzi-pinyin', 'hanzi-only'
                 this.init();
             }
 
@@ -427,7 +485,7 @@
                     const chapter = {
                         id: Date.now(),
                         title: title || 'Untitled Chapter',
-                        content: content,
+                        content: this.parseContent(content),
                         chapterNumber: novel.chapters.length + 1
                     };
                     novel.chapters.push(chapter);
@@ -435,6 +493,28 @@
                     this.renderNovelList();
                     return chapter;
                 }
+            }
+
+            parseContent(content) {
+                // Parse content format where each paragraph has 3 lines:
+                // Line 1: Hanzi
+                // Line 2: Pinyin
+                // Line 3: Translation
+                const paragraphs = content.trim().split('\n\n');
+                const parsed = [];
+
+                paragraphs.forEach(para => {
+                    const lines = para.trim().split('\n');
+                    if (lines.length >= 3) {
+                        parsed.push({
+                            hanzi: lines[0].trim(),
+                            pinyin: lines[1].trim(),
+                            translation: lines[2].trim()
+                        });
+                    }
+                });
+
+                return parsed;
             }
 
             selectNovel(index) {
@@ -512,7 +592,6 @@
                     return;
                 }
 
-                const chapterContent = this.renderChapterContent();
                 contentArea.innerHTML = `
                     <div class="content-header">
                         <h2>${this.currentNovel.title}</h2>
@@ -526,34 +605,55 @@
                             <option value="1.3">Large</option>
                             <option value="1.5">Extra Large</option>
                         </select>
-                        <select onchange="app.setLineHeight(this.value)">
-                            <option value="">Line Height</option>
-                            <option value="1.5">Compact</option>
-                            <option value="2">Normal</option>
-                            <option value="2.5">Spacious</option>
-                        </select>
                     </div>
                     <div class="view-mode">
-                        <button class="active" onclick="app.setViewMode('full')">Full</button>
+                        <button class="active" onclick="app.setViewMode('full')">Full (All)</button>
                         <button onclick="app.setViewMode('hanzi-pinyin')">Hanzi + Pinyin</button>
                         <button onclick="app.setViewMode('hanzi-only')">Hanzi Only</button>
                     </div>
-                    ${chapterContent}
+                    ${this.renderChapterContent()}
                 `;
             }
 
             renderChapterContent() {
                 const content = this.currentChapter.content;
-                const sections = content.split('\n\n');
                 
                 let html = '<div class="text-content">';
                 
-                sections.forEach((section, index) => {
-                    if (section.trim()) {
-                        html += this.renderParagraph(section);
-                        if (index < sections.length - 1) {
-                            html += '<div class="section-divider"></div>';
-                        }
+                content.forEach((para, index) => {
+                    html += `<div class="paragraph-group">`;
+                    html += this.renderHanziLine(para.hanzi);
+                    
+                    if (this.viewMode === 'full' || this.viewMode === 'hanzi-pinyin') {
+                        html += `<div class="pinyin-line">${this.escapeHtml(para.pinyin)}</div>`;
+                    }
+                    
+                    if (this.viewMode === 'full') {
+                        html += `<div class="translation-line">${this.escapeHtml(para.translation)}</div>`;
+                    }
+                    
+                    html += `</div>`;
+                });
+                
+                html += '</div>';
+                return html;
+            }
+
+            renderHanziLine(hanziText) {
+                let html = '<div class="hanzi-line">';
+                
+                // Split hanzi into individual characters and render each with tooltip
+                const chars = hanziText.split('');
+                chars.forEach(char => {
+                    if (char.trim()) {
+                        html += `
+                            <span class="hanzi-char">
+                                ${this.escapeHtml(char)}
+                                <span class="tooltip">Click to see meaning</span>
+                            </span>
+                        `;
+                    } else {
+                        html += char;
                     }
                 });
                 
@@ -561,60 +661,23 @@
                 return html;
             }
 
-            renderParagraph(text) {
-                let html = '<p>';
-                const entries = text.split('|||');
-                
-                entries.forEach(entry => {
-                    const parts = entry.trim().split('|');
-                    
-                    if (parts.length >= 3) {
-                        const hanzi = parts[0].trim();
-                        const pinyin = parts[1].trim();
-                        const translation = parts[2].trim();
-                        html += this.renderCharacter(hanzi, pinyin, translation);
-                    } else if (parts.length === 2) {
-                        const hanzi = parts[0].trim();
-                        const pinyin = parts[1].trim();
-                        html += this.renderCharacter(hanzi, pinyin, '');
-                    } else {
-                        html += this.escapeHtml(entry);
-                    }
-                });
-                
-                html += '</p>';
-                return html;
-            }
-
-            renderCharacter(hanzi, pinyin, translation) {
-                if (!hanzi) return '';
-                
-                let html = '<span class="character">';
-                html += `<span class="hanzi">${this.escapeHtml(hanzi)}</span>`;
-                
-                if (this.viewMode === 'full' || this.viewMode === 'hanzi-pinyin') {
-                    html += `<span class="pinyin">${this.escapeHtml(pinyin)}</span>`;
-                }
-                
-                if (this.viewMode === 'full' && translation) {
-                    html += `<span class="translation">${this.escapeHtml(translation)}</span>`;
-                }
-                
-                html += '</span>';
-                return html;
-            }
-
             renderAddChapterForm() {
                 return `
                     <div class="add-novel-section">
                         <h4>+ Add Chapter</h4>
+                        <div class="format-info">
+                            <strong>Format:</strong> Each paragraph should have 3 lines separated by empty lines:
+                            <br><code>Line 1: Hanzi text</code>
+                            <br><code>Line 2: Pinyin</code>
+                            <br><code>Line 3: Translation</code>
+                        </div>
                         <div class="form-group">
                             <label>Chapter Title</label>
                             <input type="text" id="chapterTitle" placeholder="Chapter title">
                         </div>
                         <div class="form-group">
-                            <label>Chapter Content (Format: 汉字|pinyin|translation|||next entry)</label>
-                            <textarea id="chapterContent" placeholder="Enter chapter content. Separate word entries with |||"></textarea>
+                            <label>Chapter Content</label>
+                            <textarea id="chapterContent" placeholder="Line 1: Hanzi&#10;Line 2: Pinyin&#10;Line 3: Translation&#10;&#10;Line 1: Next Hanzi&#10;Line 2: Next Pinyin&#10;Line 3: Next Translation"></textarea>
                         </div>
                         <button class="btn-primary" onclick="app.addChapterToNovel()" style="width: 100%;">Add Chapter</button>
                     </div>
@@ -651,14 +714,9 @@
             setFontSize(size) {
                 if (size) {
                     const textContent = document.querySelector('.text-content');
-                    if (textContent) textContent.style.fontSize = size + 'em';
-                }
-            }
-
-            setLineHeight(height) {
-                if (height) {
-                    const textContent = document.querySelector('.text-content');
-                    if (textContent) textContent.style.lineHeight = height;
+                    if (textContent) {
+                        textContent.style.fontSize = size + 'em';
+                    }
                 }
             }
 
@@ -695,9 +753,13 @@
                 app.addChapter(
                     novel.id,
                     'The Stone',
-                    `古|gǔ|ancient|||时|shí|time|||有|yǒu|there is|||一|yī|a|||块|kuài|piece|||大|dà|big|||石|shí|stone|||在|zài|at|||天|tiān|heaven|||地|dì|earth|||之|zhī|of|||间|jiān|space|||。|。|.|||
-                    
-这|zhè|this|||块|kuài|piece|||石|shí|stone|||后|hòu|later|||来|lái|come|||掉|diào|fall|||了|le|particle|||下|xià|down|||来|lái|come|||，|，|,|||变|biàn|become|||成|chéng|become|||了|le|particle|||一|yī|a|||个|gè|measure word|||人|rén|person|||。|。|.`
+                    `古时有一块大石在天地之间
+gǔ shí yǒu yī kuài dà shí zài tiān dì zhī jiān
+In ancient times, there was a large stone between heaven and earth
+
+这块石头后来掉了下来，变成了一个人
+zhè kuài shí tou hòu lái diào le xià lái, biàn chéng le yī ge rén
+This stone later fell down and became a person`
                 );
 
                 app.selectNovel(0);

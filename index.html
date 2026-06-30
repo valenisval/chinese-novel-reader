@@ -649,7 +649,7 @@
                         html += `
                             <span class="hanzi-char">
                                 ${this.escapeHtml(char)}
-                                <span class="tooltip">Click to see meaning</span>
+                                <span class="tooltip">Hover to practice</span>
                             </span>
                         `;
                     } else {
@@ -752,14 +752,42 @@
                 
                 app.addChapter(
                     novel.id,
-                    'The Stone',
+                    'The Stone Between Heaven and Earth',
                     `古时有一块大石在天地之间
 gǔ shí yǒu yī kuài dà shí zài tiān dì zhī jiān
 In ancient times, there was a large stone between heaven and earth
 
 这块石头后来掉了下来，变成了一个人
 zhè kuài shí tou hòu lái diào le xià lái, biàn chéng le yī ge rén
-This stone later fell down and became a person`
+This stone later fell and became a human being
+
+石头的灵魂在地上游荡了很久
+shí tou de líng hun zài dì shang yóu dàng le hěn jiǔ
+The stone's spirit wandered on earth for a long time
+
+它终于明白了人生的真谛
+tā zhōng yú míng bai le rén sheng de zhēn dì
+Finally it understood the true meaning of life`
+                );
+
+                app.addChapter(
+                    novel.id,
+                    'The Jade Stone Descends to the Mortal World',
+                    `一块玉石在石头破裂时掉了出来
+yī kuài yù shí zài shí tou pò liè shí diào le chū lái
+A jade stone fell out when the rock cracked
+
+这块玉石有着奇异的光芒
+zhè kuài yù shí yǒu zhe qí yì de guāng máng
+This jade stone had a strange and wondrous glow
+
+它被一个少年捡起来了
+tā bei yī ge shào nián jiǎn qi lai le
+A young man picked it up
+
+从那一刻起，他的命运就改变了
+cóng nà yī kè qi, tā de mìng yùn jiù gǎi biàn le
+From that moment on, his destiny was changed`
                 );
 
                 app.selectNovel(0);

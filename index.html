@@ -12,207 +12,215 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f8f9fa;
             min-height: 100vh;
-            padding: 20px;
+            color: #2c3e50;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
             background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
         }
 
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 30px;
             text-align: center;
         }
 
         header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 1.8em;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1f2937;
         }
 
         header p {
-            font-size: 1.1em;
-            opacity: 0.9;
+            font-size: 0.95em;
+            color: #6b7280;
         }
 
         .main-content {
             display: grid;
-            grid-template-columns: 250px 1fr;
-            min-height: 600px;
+            grid-template-columns: 280px 1fr;
+            flex: 1;
+            overflow: hidden;
         }
 
         .sidebar {
-            background: #f5f5f5;
-            border-right: 1px solid #ddd;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
             padding: 20px;
             overflow-y: auto;
-            max-height: 600px;
+            display: flex;
+            flex-direction: column;
         }
 
         .sidebar h3 {
-            color: #667eea;
+            color: #1f2937;
             margin-bottom: 15px;
-            font-size: 1.1em;
+            font-size: 1em;
+            font-weight: 600;
         }
 
         .novel-list {
             list-style: none;
+            flex: 1;
+            overflow-y: auto;
         }
 
         .novel-item {
-            padding: 12px;
+            padding: 12px 12px;
             margin-bottom: 8px;
-            background: white;
-            border-left: 3px solid #667eea;
+            background: #f3f4f6;
             cursor: pointer;
-            border-radius: 4px;
-            transition: all 0.3s ease;
+            border-radius: 6px;
+            transition: all 0.2s ease;
             font-size: 0.95em;
+            font-weight: 500;
+            color: #374151;
+            border-left: 3px solid transparent;
         }
 
         .novel-item:hover {
-            background: #e8eef7;
-            transform: translateX(5px);
+            background: #e5e7eb;
         }
 
         .novel-item.active {
-            background: #667eea;
-            color: white;
-            border-left-color: #764ba2;
+            background: #dbeafe;
+            color: #1e40af;
+            border-left-color: #3b82f6;
         }
 
         .chapter-item {
-            padding: 8px 12px;
-            margin-bottom: 5px;
-            background: white;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            margin-left: 12px;
+            background: #f9fafb;
             cursor: pointer;
-            border-radius: 3px;
+            border-radius: 5px;
             font-size: 0.9em;
-            color: #666;
+            color: #6b7280;
             transition: all 0.2s ease;
-            margin-left: 10px;
         }
 
         .chapter-item:hover {
-            background: #e8eef7;
-            color: #667eea;
+            background: #f3f4f6;
+            color: #1f2937;
         }
 
         .chapter-item.active {
-            background: #667eea;
+            background: #3b82f6;
             color: white;
         }
 
         .content-area {
-            padding: 40px;
+            padding: 30px 40px;
             display: flex;
             flex-direction: column;
             overflow-y: auto;
-            max-height: 600px;
+            background: #fafbfc;
         }
 
         .content-header {
-            margin-bottom: 30px;
-            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e5e7eb;
             padding-bottom: 15px;
         }
 
         .content-header h2 {
-            color: #667eea;
+            color: #1f2937;
             margin-bottom: 5px;
+            font-size: 1.5em;
+            font-weight: 600;
         }
 
         .content-header p {
-            color: #999;
+            color: #9ca3af;
             font-size: 0.95em;
         }
 
         .reading-controls {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             margin-bottom: 20px;
-            padding: 15px;
-            background: #f9f9f9;
-            border-radius: 6px;
             flex-wrap: wrap;
         }
 
         .reading-controls select,
         .reading-controls button {
-            padding: 8px 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            padding: 8px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
             background: white;
             cursor: pointer;
-            font-size: 0.95em;
-            transition: all 0.3s ease;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-weight: 500;
         }
 
         .reading-controls select:hover,
         .reading-controls button:hover {
-            background: #667eea;
-            color: white;
-            border-color: #667eea;
+            border-color: #9ca3af;
+            background: #f9fafb;
         }
 
         .text-content {
-            line-height: 2.5;
+            line-height: 2;
             font-size: 1.1em;
-            color: #333;
+            color: #374151;
         }
 
         .paragraph-group {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             padding: 20px;
-            background: #f9f9f9;
+            background: white;
             border-radius: 8px;
-            border-left: 4px solid #667eea;
+            border: 1px solid #e5e7eb;
         }
 
         .hanzi-line {
             font-size: 1.8em;
-            font-weight: 600;
-            color: #667eea;
-            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1f2937;
+            margin-bottom: 12px;
             line-height: 1.8;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
         }
 
         .hanzi-char {
             position: relative;
             display: inline-block;
             cursor: pointer;
-            padding: 5px;
+            padding: 4px 6px;
             transition: all 0.2s ease;
-            border-radius: 3px;
+            border-radius: 4px;
         }
 
         .hanzi-char:hover {
-            background: #fff4e6;
-            color: #e67e22;
+            background: #fef08a;
+            color: #d97706;
         }
 
         .pinyin-line {
             font-size: 0.9em;
-            color: #e67e22;
-            margin-bottom: 8px;
-            font-family: 'Arial', sans-serif;
-            letter-spacing: 1px;
+            color: #d97706;
+            margin-bottom: 10px;
+            font-family: 'Menlo', 'Monaco', monospace;
+            letter-spacing: 0.5px;
         }
 
         .translation-line {
             font-size: 0.95em;
-            color: #27ae60;
-            margin-bottom: 15px;
+            color: #059669;
+            margin-bottom: 0;
             font-style: italic;
             line-height: 1.6;
         }
@@ -223,15 +231,15 @@
             bottom: 100%;
             left: 50%;
             transform: translateX(-50%);
-            background: #333;
+            background: #1f2937;
             color: white;
-            padding: 10px 15px;
-            border-radius: 6px;
-            font-size: 0.85em;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8em;
             white-space: nowrap;
             z-index: 1000;
-            margin-bottom: 10px;
-            font-weight: bold;
+            margin-bottom: 8px;
+            font-weight: 500;
         }
 
         .tooltip::after {
@@ -240,8 +248,8 @@
             top: 100%;
             left: 50%;
             transform: translateX(-50%);
-            border: 6px solid transparent;
-            border-top-color: #333;
+            border: 5px solid transparent;
+            border-top-color: #1f2937;
         }
 
         .hanzi-char:hover .tooltip {
@@ -250,54 +258,73 @@
 
         .view-mode {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 20px;
         }
 
         .view-mode button {
-            padding: 10px 15px;
-            border: 2px solid #667eea;
+            padding: 8px 14px;
+            border: 1px solid #d1d5db;
             background: white;
-            color: #667eea;
+            color: #374151;
             cursor: pointer;
-            border-radius: 4px;
+            border-radius: 5px;
             font-size: 0.9em;
-            transition: all 0.3s ease;
-            font-weight: 600;
+            transition: all 0.2s ease;
+            font-weight: 500;
         }
 
         .view-mode button.active {
-            background: #667eea;
+            background: #3b82f6;
             color: white;
+            border-color: #3b82f6;
+        }
+
+        .view-mode button:hover:not(.active) {
+            border-color: #9ca3af;
+            background: #f9fafb;
         }
 
         .empty-state {
             text-align: center;
-            padding: 40px;
-            color: #999;
+            padding: 60px 40px;
+            color: #9ca3af;
+        }
+
+        .empty-state h2 {
+            color: #6b7280;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            font-size: 0.95em;
         }
 
         .add-novel-section {
             padding: 20px;
-            background: #f9f9f9;
-            margin: 20px 0;
-            border-radius: 6px;
-            border: 2px dashed #667eea;
+            background: white;
+            margin: 0;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
         }
 
         .add-novel-section h4 {
-            color: #667eea;
-            margin-bottom: 10px;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            font-weight: 600;
         }
 
         .form-group {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 5px;
-            color: #333;
+            color: #374151;
             font-size: 0.9em;
             font-weight: 500;
         }
@@ -305,11 +332,20 @@
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
             font-family: inherit;
             font-size: 0.9em;
+            transition: border-color 0.2s ease;
+            color: #1f2937;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
 
         .form-group textarea {
@@ -318,65 +354,79 @@
         }
 
         .btn-primary {
-            background: #667eea;
+            background: #3b82f6;
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
+            padding: 10px 16px;
+            border-radius: 5px;
             cursor: pointer;
-            font-size: 0.95em;
-            transition: all 0.3s ease;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            width: 100%;
         }
 
         .btn-primary:hover {
-            background: #764ba2;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            background: #2563eb;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
         }
 
         .stats {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
         .stat-card {
-            background: #f0f4ff;
+            background: white;
             padding: 15px;
-            border-radius: 6px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
             flex: 1;
             min-width: 150px;
             text-align: center;
         }
 
         .stat-value {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #667eea;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #3b82f6;
         }
 
         .stat-label {
             font-size: 0.85em;
-            color: #999;
+            color: #9ca3af;
             margin-top: 5px;
+            font-weight: 500;
         }
 
         .format-info {
-            background: #e8f4f8;
-            border-left: 4px solid #3498db;
-            padding: 15px;
+            background: #f0f9ff;
+            border-left: 3px solid #3b82f6;
+            padding: 12px;
             margin-bottom: 15px;
-            border-radius: 4px;
-            font-size: 0.9em;
-            color: #2c3e50;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #1e40af;
+            line-height: 1.6;
         }
 
         .format-info code {
-            background: #fff;
+            background: white;
             padding: 2px 6px;
             border-radius: 3px;
-            font-family: 'Courier New', monospace;
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
         }
 
         @media (max-width: 768px) {
@@ -386,20 +436,24 @@
 
             .sidebar {
                 border-right: none;
-                border-bottom: 1px solid #ddd;
+                border-bottom: 1px solid #e5e7eb;
                 max-height: 200px;
             }
 
             header h1 {
-                font-size: 1.8em;
+                font-size: 1.4em;
             }
 
             .content-area {
-                max-height: none;
+                padding: 20px;
             }
 
             .hanzi-line {
                 font-size: 1.5em;
+            }
+
+            .content-header h2 {
+                font-size: 1.2em;
             }
         }
     </style>
@@ -408,7 +462,7 @@
     <div class="container">
         <header>
             <h1>📚 Chinese Novel Reader</h1>
-            <p>Learn Chinese with Hanzi, Pinyin & Translations</p>
+            <p>Learn Chinese with Hanzi, Pinyin & English Translations</p>
         </header>
 
         <div class="main-content">
@@ -416,24 +470,26 @@
                 <h3>📖 My Novels</h3>
                 <ul class="novel-list" id="novelList"></ul>
 
-                <div class="add-novel-section">
-                    <h4>+ Add Novel</h4>
-                    <div class="form-group">
-                        <label>Title</label>
-                        <input type="text" id="novelTitle" placeholder="Novel title">
+                <div class="sidebar-footer">
+                    <div class="add-novel-section">
+                        <h4>+ Add Novel</h4>
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="novelTitle" placeholder="Novel title">
+                        </div>
+                        <div class="form-group">
+                            <label>Author</label>
+                            <input type="text" id="novelAuthor" placeholder="Author name">
+                        </div>
+                        <button class="btn-primary" onclick="addNovel()">Add Novel</button>
                     </div>
-                    <div class="form-group">
-                        <label>Author</label>
-                        <input type="text" id="novelAuthor" placeholder="Author name">
-                    </div>
-                    <button class="btn-primary" onclick="addNovel()" style="width: 100%;">Add Novel</button>
                 </div>
             </div>
 
             <div class="content-area" id="contentArea">
                 <div class="empty-state">
-                    <h2>Welcome to Chinese Novel Reader! 👋</h2>
-                    <p style="margin-top: 15px;">Start by adding a novel from the sidebar, then add chapters to begin learning!</p>
+                    <h2>Welcome to Chinese Novel Reader 👋</h2>
+                    <p style="margin-top: 10px;">Start by adding a novel from the sidebar, then add chapters to begin learning!</p>
                 </div>
             </div>
         </div>
@@ -445,7 +501,7 @@
                 this.novels = this.loadData();
                 this.currentNovel = null;
                 this.currentChapter = null;
-                this.viewMode = 'full'; // 'full', 'hanzi-pinyin', 'hanzi-only'
+                this.viewMode = 'full';
                 this.init();
             }
 
@@ -496,10 +552,6 @@
             }
 
             parseContent(content) {
-                // Parse content format where each paragraph has 3 lines:
-                // Line 1: Hanzi
-                // Line 2: Pinyin
-                // Line 3: Translation
                 const paragraphs = content.trim().split('\n\n');
                 const parsed = [];
 
@@ -538,10 +590,10 @@
 
                 this.novels.forEach((novel, index) => {
                     const isActive = this.currentNovel?.id === novel.id;
-                    
+
                     const novelItem = document.createElement('li');
                     novelItem.className = `novel-item ${isActive ? 'active' : ''}`;
-                    novelItem.textContent = `${novel.title}`;
+                    novelItem.textContent = novel.title;
                     novelItem.onclick = () => this.selectNovel(index);
 
                     novelList.appendChild(novelItem);
@@ -569,7 +621,7 @@
                     contentArea.innerHTML = `
                         <div class="empty-state">
                             <h2>No Novel Selected</h2>
-                            <p style="margin-top: 15px;">Select a novel or add a new one to get started!</p>
+                            <p style="margin-top: 10px;">Select a novel or add a new one to get started!</p>
                         </div>
                     `;
                     return;
@@ -578,8 +630,8 @@
                 if (!this.currentChapter) {
                     contentArea.innerHTML = `
                         <div class="content-header">
-                            <h2>${this.currentNovel.title}</h2>
-                            <p>by ${this.currentNovel.author}</p>
+                            <h2>${this.escapeHtml(this.currentNovel.title)}</h2>
+                            <p>by ${this.escapeHtml(this.currentNovel.author)}</p>
                         </div>
                         <div class="stats">
                             <div class="stat-card">
@@ -594,8 +646,8 @@
 
                 contentArea.innerHTML = `
                     <div class="content-header">
-                        <h2>${this.currentNovel.title}</h2>
-                        <p>Chapter ${this.currentChapter.chapterNumber}: ${this.currentChapter.title}</p>
+                        <h2>${this.escapeHtml(this.currentNovel.title)}</h2>
+                        <p>Chapter ${this.currentChapter.chapterNumber}: ${this.escapeHtml(this.currentChapter.title)}</p>
                     </div>
                     <div class="reading-controls">
                         <select onchange="app.setFontSize(this.value)">
@@ -607,7 +659,7 @@
                         </select>
                     </div>
                     <div class="view-mode">
-                        <button class="active" onclick="app.setViewMode('full')">Full (All)</button>
+                        <button class="active" onclick="app.setViewMode('full')">Full</button>
                         <button onclick="app.setViewMode('hanzi-pinyin')">Hanzi + Pinyin</button>
                         <button onclick="app.setViewMode('hanzi-only')">Hanzi Only</button>
                     </div>
@@ -617,46 +669,45 @@
 
             renderChapterContent() {
                 const content = this.currentChapter.content;
-                
+
                 let html = '<div class="text-content">';
-                
+
                 content.forEach((para, index) => {
                     html += `<div class="paragraph-group">`;
                     html += this.renderHanziLine(para.hanzi);
-                    
+
                     if (this.viewMode === 'full' || this.viewMode === 'hanzi-pinyin') {
                         html += `<div class="pinyin-line">${this.escapeHtml(para.pinyin)}</div>`;
                     }
-                    
+
                     if (this.viewMode === 'full') {
                         html += `<div class="translation-line">${this.escapeHtml(para.translation)}</div>`;
                     }
-                    
+
                     html += `</div>`;
                 });
-                
+
                 html += '</div>';
                 return html;
             }
 
             renderHanziLine(hanziText) {
                 let html = '<div class="hanzi-line">';
-                
-                // Split hanzi into individual characters and render each with tooltip
+
                 const chars = hanziText.split('');
                 chars.forEach(char => {
                     if (char.trim()) {
                         html += `
                             <span class="hanzi-char">
                                 ${this.escapeHtml(char)}
-                                <span class="tooltip">Hover to practice</span>
+                                <span class="tooltip">Tap to learn</span>
                             </span>
                         `;
                     } else {
                         html += char;
                     }
                 });
-                
+
                 html += '</div>';
                 return html;
             }
@@ -666,8 +717,8 @@
                     <div class="add-novel-section">
                         <h4>+ Add Chapter</h4>
                         <div class="format-info">
-                            <strong>Format:</strong> Each paragraph should have 3 lines separated by empty lines:
-                            <br><code>Line 1: Hanzi text</code>
+                            <strong>Format:</strong> Each paragraph should have 3 lines separated by blank lines:
+                            <br><code>Line 1: Hanzi</code>
                             <br><code>Line 2: Pinyin</code>
                             <br><code>Line 3: Translation</code>
                         </div>
@@ -677,28 +728,28 @@
                         </div>
                         <div class="form-group">
                             <label>Chapter Content</label>
-                            <textarea id="chapterContent" placeholder="Line 1: Hanzi&#10;Line 2: Pinyin&#10;Line 3: Translation&#10;&#10;Line 1: Next Hanzi&#10;Line 2: Next Pinyin&#10;Line 3: Next Translation"></textarea>
+                            <textarea id="chapterContent" placeholder="Paste your content here"></textarea>
                         </div>
-                        <button class="btn-primary" onclick="app.addChapterToNovel()" style="width: 100%;">Add Chapter</button>
+                        <button class="btn-primary" onclick="app.addChapterToNovel()">Add Chapter</button>
                     </div>
                 `;
             }
 
             addChapterToNovel() {
                 if (!this.currentNovel) return;
-                
+
                 const title = document.getElementById('chapterTitle').value;
                 const content = document.getElementById('chapterContent').value;
-                
+
                 if (!title.trim() || !content.trim()) {
                     alert('Please fill in both chapter title and content');
                     return;
                 }
-                
+
                 this.addChapter(this.currentNovel.id, title, content);
                 document.getElementById('chapterTitle').value = '';
                 document.getElementById('chapterContent').value = '';
-                
+
                 this.selectChapter(this.currentNovel.chapters.length - 1);
             }
 
@@ -732,24 +783,23 @@
         function addNovel() {
             const title = document.getElementById('novelTitle').value;
             const author = document.getElementById('novelAuthor').value;
-            
+
             if (!title.trim()) {
                 alert('Please enter a novel title');
                 return;
             }
-            
+
             app.addNovel(title, author);
             document.getElementById('novelTitle').value = '';
             document.getElementById('novelAuthor').value = '';
-            
+
             app.selectNovel(app.novels.length - 1);
         }
 
-        // Load sample data
         function loadSampleData() {
             if (app.novels.length === 0) {
                 const novel = app.addNovel('Dream of the Red Chamber', 'Cao Xueqin');
-                
+
                 app.addChapter(
                     novel.id,
                     'The Stone Between Heaven and Earth',

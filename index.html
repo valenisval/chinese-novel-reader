@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Chinese Novel Reader - Learn Chinese</title>
     <style>
         * {
@@ -13,9 +16,9 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            background: #f8f9fa;
+            background: #ffffff;
             min-height: 100vh;
-            color: #2c3e50;
+            color: #1a1a1a;
         }
 
         .container {
@@ -25,48 +28,54 @@
             display: flex;
             flex-direction: column;
             background: white;
+            border-right: 1px solid #e0e0e0;
+            border-left: 1px solid #e0e0e0;
         }
 
         header {
             background: white;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 24px 30px;
             text-align: center;
         }
 
         header h1 {
-            font-size: 1.8em;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #1f2937;
+            font-size: 1.6em;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            color: #000;
         }
 
         header p {
-            font-size: 0.95em;
-            color: #6b7280;
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 300;
         }
 
         .main-content {
             display: grid;
-            grid-template-columns: 280px 1fr;
+            grid-template-columns: 240px 1fr;
             flex: 1;
             overflow: hidden;
         }
 
         .sidebar {
-            background: #ffffff;
-            border-right: 1px solid #e5e7eb;
-            padding: 20px;
+            background: #fafafa;
+            border-right: 1px solid #e0e0e0;
+            padding: 24px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
         }
 
         .sidebar h3 {
-            color: #1f2937;
-            margin-bottom: 15px;
-            font-size: 1em;
-            font-weight: 600;
+            color: #000;
+            margin-bottom: 16px;
+            font-size: 0.9em;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         .novel-list {
@@ -76,74 +85,76 @@
         }
 
         .novel-item {
-            padding: 12px 12px;
-            margin-bottom: 8px;
-            background: #f3f4f6;
+            padding: 10px 12px;
+            margin-bottom: 4px;
+            background: transparent;
             cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-            font-size: 0.95em;
-            font-weight: 500;
-            color: #374151;
-            border-left: 3px solid transparent;
+            transition: all 0.15s ease;
+            font-size: 0.9em;
+            font-weight: 400;
+            color: #333;
+            border-left: 2px solid transparent;
         }
 
         .novel-item:hover {
-            background: #e5e7eb;
+            background: #f0f0f0;
         }
 
         .novel-item.active {
-            background: #dbeafe;
-            color: #1e40af;
-            border-left-color: #3b82f6;
+            background: #f0f0f0;
+            color: #000;
+            border-left-color: #000;
         }
 
         .chapter-item {
-            padding: 10px 12px;
-            margin-bottom: 6px;
-            margin-left: 12px;
-            background: #f9fafb;
+            padding: 8px 12px;
+            margin-bottom: 2px;
+            margin-left: 8px;
+            background: transparent;
             cursor: pointer;
-            border-radius: 5px;
-            font-size: 0.9em;
-            color: #6b7280;
-            transition: all 0.2s ease;
+            border-left: 2px solid transparent;
+            font-size: 0.85em;
+            color: #666;
+            transition: all 0.15s ease;
         }
 
         .chapter-item:hover {
-            background: #f3f4f6;
-            color: #1f2937;
+            background: #f0f0f0;
+            color: #333;
         }
 
         .chapter-item.active {
-            background: #3b82f6;
-            color: white;
+            background: #f0f0f0;
+            color: #000;
+            border-left-color: #000;
         }
 
         .content-area {
-            padding: 30px 40px;
+            padding: 40px;
             display: flex;
             flex-direction: column;
             overflow-y: auto;
-            background: #fafbfc;
+            background: #ffffff;
         }
 
         .content-header {
-            margin-bottom: 25px;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 15px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 20px;
         }
 
         .content-header h2 {
-            color: #1f2937;
-            margin-bottom: 5px;
+            color: #000;
+            margin-bottom: 4px;
             font-size: 1.5em;
-            font-weight: 600;
+            font-weight: 400;
+            letter-spacing: -0.3px;
         }
 
         .content-header p {
-            color: #9ca3af;
-            font-size: 0.95em;
+            color: #999;
+            font-size: 0.9em;
+            font-weight: 300;
         }
 
         .reading-controls {
@@ -155,91 +166,91 @@
 
         .reading-controls select,
         .reading-controls button {
-            padding: 8px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 5px;
+            padding: 8px 12px;
+            border: 1px solid #d0d0d0;
             background: white;
             cursor: pointer;
             font-size: 0.9em;
-            transition: all 0.2s ease;
-            color: #374151;
-            font-weight: 500;
+            transition: all 0.15s ease;
+            color: #333;
+            font-weight: 400;
         }
 
         .reading-controls select:hover,
         .reading-controls button:hover {
-            border-color: #9ca3af;
-            background: #f9fafb;
+            border-color: #999;
+            background: #f5f5f5;
         }
 
         .text-content {
-            line-height: 2;
-            font-size: 1.1em;
-            color: #374151;
+            line-height: 1.9;
+            font-size: 1.05em;
+            color: #1a1a1a;
         }
 
         .paragraph-group {
-            margin-bottom: 25px;
+            margin-bottom: 28px;
             padding: 20px;
-            background: white;
-            border-radius: 8px;
-            border: 1px solid #e5e7eb;
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
         }
 
         .hanzi-line {
-            font-size: 1.8em;
-            font-weight: 500;
-            color: #1f2937;
+            font-size: 1.9em;
+            font-weight: 400;
+            color: #000;
             margin-bottom: 12px;
-            line-height: 1.8;
-            letter-spacing: 1px;
+            line-height: 1.6;
+            letter-spacing: 0.8px;
         }
 
         .hanzi-char {
             position: relative;
             display: inline-block;
-            cursor: pointer;
-            padding: 4px 6px;
-            transition: all 0.2s ease;
-            border-radius: 4px;
+            cursor: help;
+            padding: 3px 5px;
+            transition: all 0.1s ease;
+            border-bottom: 1px dotted #ccc;
         }
 
         .hanzi-char:hover {
-            background: #fef08a;
-            color: #d97706;
+            background: #f0f0f0;
+            border-bottom-color: #999;
         }
 
         .pinyin-line {
-            font-size: 0.9em;
-            color: #d97706;
-            margin-bottom: 10px;
-            font-family: 'Menlo', 'Monaco', monospace;
-            letter-spacing: 0.5px;
+            font-size: 0.85em;
+            color: #999;
+            margin-bottom: 8px;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+            letter-spacing: 0.3px;
+            font-weight: 300;
         }
 
         .translation-line {
             font-size: 0.95em;
-            color: #059669;
+            color: #555;
             margin-bottom: 0;
             font-style: italic;
-            line-height: 1.6;
+            line-height: 1.5;
+            font-weight: 300;
         }
 
         .tooltip {
             display: none;
             position: absolute;
-            bottom: 100%;
+            bottom: 120%;
             left: 50%;
             transform: translateX(-50%);
-            background: #1f2937;
+            background: #000;
             color: white;
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 0.8em;
+            padding: 6px 10px;
+            font-size: 0.75em;
             white-space: nowrap;
             z-index: 1000;
             margin-bottom: 8px;
-            font-weight: 500;
+            font-weight: 400;
+            letter-spacing: 0.3px;
         }
 
         .tooltip::after {
@@ -248,8 +259,8 @@
             top: 100%;
             left: 50%;
             transform: translateX(-50%);
-            border: 5px solid transparent;
-            border-top-color: #1f2937;
+            border: 4px solid transparent;
+            border-top-color: #000;
         }
 
         .hanzi-char:hover .tooltip {
@@ -259,62 +270,63 @@
         .view-mode {
             display: flex;
             gap: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .view-mode button {
-            padding: 8px 14px;
-            border: 1px solid #d1d5db;
+            padding: 8px 12px;
+            border: 1px solid #d0d0d0;
             background: white;
-            color: #374151;
+            color: #333;
             cursor: pointer;
-            border-radius: 5px;
             font-size: 0.9em;
-            transition: all 0.2s ease;
-            font-weight: 500;
+            transition: all 0.15s ease;
+            font-weight: 400;
         }
 
         .view-mode button.active {
-            background: #3b82f6;
+            background: #000;
             color: white;
-            border-color: #3b82f6;
+            border-color: #000;
         }
 
         .view-mode button:hover:not(.active) {
-            border-color: #9ca3af;
-            background: #f9fafb;
+            border-color: #999;
+            background: #f5f5f5;
         }
 
         .empty-state {
             text-align: center;
-            padding: 60px 40px;
-            color: #9ca3af;
+            padding: 80px 40px;
+            color: #999;
         }
 
         .empty-state h2 {
-            color: #6b7280;
-            margin-bottom: 10px;
+            color: #333;
+            margin-bottom: 8px;
             font-size: 1.3em;
+            font-weight: 400;
         }
 
         .empty-state p {
-            color: #9ca3af;
+            color: #999;
             font-size: 0.95em;
+            font-weight: 300;
         }
 
         .add-novel-section {
             padding: 20px;
-            background: white;
+            background: #fafafa;
             margin: 0;
-            border-radius: 8px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #e0e0e0;
         }
 
         .add-novel-section h4 {
-            color: #1f2937;
-            margin-bottom: 15px;
-            font-size: 0.95em;
-            font-weight: 600;
+            color: #000;
+            margin-bottom: 16px;
+            font-size: 0.9em;
+            font-weight: 500;
+            letter-spacing: 0.3px;
         }
 
         .form-group {
@@ -323,29 +335,30 @@
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
-            color: #374151;
-            font-size: 0.9em;
-            font-weight: 500;
+            margin-bottom: 4px;
+            color: #333;
+            font-size: 0.85em;
+            font-weight: 400;
+            letter-spacing: 0.2px;
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 5px;
+            padding: 8px 10px;
+            border: 1px solid #d0d0d0;
+            background: white;
             font-family: inherit;
             font-size: 0.9em;
-            transition: border-color 0.2s ease;
-            color: #1f2937;
+            transition: border-color 0.15s ease;
+            color: #333;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            border-color: #000;
+            background: #fafafa;
         }
 
         .form-group textarea {
@@ -354,20 +367,21 @@
         }
 
         .btn-primary {
-            background: #3b82f6;
+            background: #000;
             color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 5px;
+            border: 1px solid #000;
+            padding: 8px 12px;
             cursor: pointer;
             font-size: 0.9em;
-            font-weight: 500;
-            transition: all 0.2s ease;
+            font-weight: 400;
+            transition: all 0.15s ease;
             width: 100%;
+            letter-spacing: 0.3px;
         }
 
         .btn-primary:hover {
-            background: #2563eb;
+            background: #333;
+            border-color: #333;
         }
 
         .btn-primary:active {
@@ -376,57 +390,58 @@
 
         .stats {
             display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 16px;
+            margin-bottom: 24px;
             flex-wrap: wrap;
         }
 
         .stat-card {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #e5e7eb;
+            background: #fafafa;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
             flex: 1;
-            min-width: 150px;
+            min-width: 140px;
             text-align: center;
         }
 
         .stat-value {
             font-size: 1.8em;
-            font-weight: 600;
-            color: #3b82f6;
+            font-weight: 300;
+            color: #000;
         }
 
         .stat-label {
-            font-size: 0.85em;
-            color: #9ca3af;
-            margin-top: 5px;
-            font-weight: 500;
+            font-size: 0.8em;
+            color: #999;
+            margin-top: 4px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         .format-info {
-            background: #f0f9ff;
-            border-left: 3px solid #3b82f6;
+            background: #f5f5f5;
+            border-left: 1px solid #d0d0d0;
             padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 5px;
+            margin-bottom: 16px;
             font-size: 0.85em;
-            color: #1e40af;
+            color: #333;
             line-height: 1.6;
+            border: 1px solid #e0e0e0;
         }
 
         .format-info code {
             background: white;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: 'Menlo', 'Monaco', monospace;
+            padding: 2px 5px;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
             font-size: 0.9em;
+            border: 1px solid #e0e0e0;
         }
 
         .sidebar-footer {
             margin-top: auto;
-            padding-top: 15px;
-            border-top: 1px solid #e5e7eb;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
         }
 
         @media (max-width: 768px) {
@@ -436,20 +451,20 @@
 
             .sidebar {
                 border-right: none;
-                border-bottom: 1px solid #e5e7eb;
-                max-height: 200px;
+                border-bottom: 1px solid #e0e0e0;
+                max-height: 180px;
             }
 
             header h1 {
-                font-size: 1.4em;
+                font-size: 1.3em;
             }
 
             .content-area {
-                padding: 20px;
+                padding: 24px;
             }
 
             .hanzi-line {
-                font-size: 1.5em;
+                font-size: 1.6em;
             }
 
             .content-header h2 {
@@ -653,9 +668,9 @@
                         <select onchange="app.setFontSize(this.value)">
                             <option value="">Font Size</option>
                             <option value="0.9">Small</option>
-                            <option value="1.1">Normal</option>
-                            <option value="1.3">Large</option>
-                            <option value="1.5">Extra Large</option>
+                            <option value="1.05">Normal</option>
+                            <option value="1.2">Large</option>
+                            <option value="1.35">Extra Large</option>
                         </select>
                     </div>
                     <div class="view-mode">
@@ -697,12 +712,7 @@
                 const chars = hanziText.split('');
                 chars.forEach(char => {
                     if (char.trim()) {
-                        html += `
-                            <span class="hanzi-char">
-                                ${this.escapeHtml(char)}
-                                <span class="tooltip">Tap to learn</span>
-                            </span>
-                        `;
+                        html += `<span class="hanzi-char" title="Character: ${this.escapeHtml(char)}">${this.escapeHtml(char)}<span class="tooltip">${this.escapeHtml(char)}</span></span>`;
                     } else {
                         html += char;
                     }
@@ -800,10 +810,10 @@
             if (app.novels.length === 0) {
                 const novel = app.addNovel('Dream of the Red Chamber', 'Cao Xueqin');
 
-                app.addChapter(
-                    novel.id,
-                    'The Stone Between Heaven and Earth',
-                    `古时有一块大石在天地之间
+                const chapters = [
+                    {
+                        title: 'The Stone Between Heaven and Earth',
+                        content: `古时有一块大石在天地之间
 gǔ shí yǒu yī kuài dà shí zài tiān dì zhī jiān
 In ancient times, there was a large stone between heaven and earth
 
@@ -818,12 +828,10 @@ The stone's spirit wandered on earth for a long time
 它终于明白了人生的真谛
 tā zhōng yú míng bai le rén sheng de zhēn dì
 Finally it understood the true meaning of life`
-                );
-
-                app.addChapter(
-                    novel.id,
-                    'The Jade Stone Descends to the Mortal World',
-                    `一块玉石在石头破裂时掉了出来
+                    },
+                    {
+                        title: 'The Jade Stone Descends to the Mortal World',
+                        content: `一块玉石在石头破裂时掉了出来
 yī kuài yù shí zài shí tou pò liè shí diào le chū lái
 A jade stone fell out when the rock cracked
 
@@ -838,7 +846,318 @@ A young man picked it up
 从那一刻起，他的命运就改变了
 cóng nà yī kè qi, tā de mìng yùn jiù gǎi biàn le
 From that moment on, his destiny was changed`
-                );
+                    },
+                    {
+                        title: 'A Dream Unfolds',
+                        content: `年轻的贾宝玉出生在荣国府
+nián qīng de jiǎ bǎo yù chū shēng zài róng guó fǔ
+Young Jia Baoyu was born in the Rong Mansion
+
+他的家族富裕而尊贵
+tā de jiā zú fù yù ér zūn guì
+His family was wealthy and noble
+
+宝玉聪明伶俐，深受祖母疼爱
+bǎo yù cōng míng líng lì, shēn shòu zǔ mǔ téng ài
+Baoyu was clever and was deeply loved by his grandmother
+
+但他对功名富贵毫无兴趣
+dàn tā duì gōng míng fù guì háo wú xìng qù
+But he had no interest in wealth and status`
+                    },
+                    {
+                        title: 'Lin Daiyu Arrives at the Mansion',
+                        content: `林黛玉是宝玉的表妹
+lín dài yù shì bǎo yù de biǎo mèi
+Lin Daiyu was Baoyu's cousin
+
+她从南方来到了荣国府
+tā cóng nán fāng lái dào le róng guó fǔ
+She came from the south to the Rong Mansion
+
+黛玉温柔体贴，满腹诗书
+dài yù wēn róu tǐ tiē, mǎn fù shī shū
+Daiyu was gentle and filled with literary knowledge
+
+两个年轻人一见钟情
+liǎng ge nián qīng rén yī jiàn zhòng qíng
+The two young people fell in love at first sight`
+                    },
+                    {
+                        title: 'The Garden of Beautiful Prospects',
+                        content: `荣国府有一个美丽的花园
+róng guó fǔ yǒu yī ge měi lì de huā yuán
+The Rong Mansion had a beautiful garden
+
+这个花园叫大观园
+zhè ge huā yuán jiào dà guān yuán
+This garden was called the Grand View Garden
+
+花园里种植了许多奇异的花树
+huā yuán lǐ zhòng zhí le xǔ duō qí yì de huā shù
+Many exotic flowers and trees were planted in the garden
+
+年轻人们经常在花园里聚集
+nián qīng rén men jīng cháng zài huā yuán lǐ jù jí
+Young people often gathered in the garden`
+                    },
+                    {
+                        title: 'Poetry and Moonlight',
+                        content: `一个月明之夜，众人在花园里赏月
+yī ge yuè míng zhī yè, zhòng rén zài huā yuán lǐ shǎng yuè
+On a moonlit night, everyone admired the moon in the garden
+
+宝玉吟诵着唐诗宋词
+bǎo yù yín sòng zhe táng shī sòng cí
+Baoyu recited Tang and Song poems
+
+黛玉轻声唱和他的诗句
+dài yù qīng shēng chàng hé tā de shī jù
+Daiyu gently sang along with his verses
+
+月光洒满了整个花园
+yuè guāng sǎ mǎn le zhěng ge huā yuán
+Moonlight covered the entire garden`
+                    },
+                    {
+                        title: 'Secrets of the Heart',
+                        content: `宝玉对黛玉的感情越来越深
+bǎo yù duì dài yù de gǎn qíng yuè lái yuè shēn
+Baoyu's feelings for Daiyu grew deeper
+
+但他不敢向她表白
+dàn tā bù gǎn xiàng tā biǎo bái
+But he dared not confess to her
+
+黛玉也暗暗喜欢着宝玉
+dài yù yě àn àn xǐ huan zhe bǎo yù
+Daiyu also secretly liked Baoyu
+
+两颗心在暗处跳动
+liǎng kē xīn zài àn chù tiào dòng
+Their hearts beat in the darkness`
+                    },
+                    {
+                        title: 'The Jealous Rose',
+                        content: `王熙凤是宝玉的表姐
+wáng xī fèng shì bǎo yù de biǎo jiě
+Wang Xifeng was Baoyu's older cousin
+
+她妒忌宝玉对黛玉的关心
+tā dù jì bǎo yù duì dài yù de guān xin
+She was jealous of Baoyu's affection for Daiyu
+
+凤姐经常挑拨离间
+fèng jiě jīng cháng tiǎo bō lí jiān
+Xifeng constantly tried to drive a wedge between them
+
+这给两个年轻人带来了痛苦
+zhè gěi liǎng ge nián qīng rén dài lái le ténɡ kǔ
+This caused suffering to the young couple`
+                    },
+                    {
+                        title: 'A Bitter Misunderstanding',
+                        content: `有一天，宝玉被凤姐欺骗了
+yǒu yī tiān, bǎo yù bèi fèng jiě qī piàn le
+One day, Baoyu was deceived by Xifeng
+
+他以为黛玉对他不再在意
+tā yǐ wéi dài yù duì tā bú zài zài yì
+He thought Daiyu no longer cared about him
+
+宝玉为此伤心欲绝
+bǎo yù wèi cǐ shāng xīn yù jué
+Baoyu was heartbroken
+
+黛玉听到了这个谣言，也陷入了绝望
+dài yù tīng dào le zhè ge yáo yán, yě xiàn rù le jué wàng
+Daiyu heard the rumor and fell into despair`
+                    },
+                    {
+                        title: 'Reunion and Forgiveness',
+                        content: `经过一段时间的沉默之后
+jīng guò yī duàn shí jiān de chén mò zhī hòu
+After a period of silence
+
+宝玉终于鼓起勇气找到了黛玉
+bǎo yù zhōng yú gǔ qǐ yǒnɡ qì zhǎo dào le dài yù
+Baoyu finally found the courage to find Daiyu
+
+他向她解释了一切
+tā xiàng tā jiě shì le yī qiē
+He explained everything to her
+
+两颗心又重新靠在一起
+liǎng kē xīn yòu zhòng xīn kào zài yī qǐ
+Their hearts came together again`
+                    },
+                    {
+                        title: 'Under the Peach Blossoms',
+                        content: `春天来了，大观园的桃花盛开
+chūn tiān lái le, dà guān yuán de táo huā shèng kāi
+Spring arrived, and the peach blossoms bloomed in the garden
+
+宝玉和黛玉在桃花树下漫步
+bǎo yù hé dài yù zài táo huā shù xià màn bù
+Baoyu and Daiyu walked beneath the peach blossom trees
+
+粉红色的花瓣飘落在他们身上
+fěn hóng sè de huā bàn piāo luò zài tā men shēn shang
+Pink petals fell upon them
+
+这一刻，他们都感到了真正的幸福
+zhè yī kè, tā men dōu gǎn dào le zhēn zhèng de xìng fú
+In this moment, they both felt true happiness`
+                    },
+                    {
+                        title: 'A Promise Beneath the Stars',
+                        content: `夜晚，他们在星空下散步
+yè wǎn, tā men zài xīng kōng xià sǎn bù
+At night, they walked beneath the starry sky
+
+宝玉轻声说出了他的承诺
+bǎo yù qīng shēng shuō chū le tā de chéng nuò
+Baoyu softly spoke his promise
+
+黛玉的眼睛闪闪发光
+dài yù de yǎn jing shǎn shǎn fā guāng
+Daiyu's eyes sparkled
+
+他们约定永远不分离
+tā men yuē dìng yǒng yuǎn bù fēn lí
+They promised never to be apart`
+                    },
+                    {
+                        title: 'Challenges from the Family',
+                        content: `但是，家族的反对很快到来
+dàn shi, jiā zú de fǎn duì hěn kuài dào lái
+But family opposition soon arrived
+
+老太太有其他的计划
+lǎo tài tai yǒu qī tā de jì huà
+The grandmother had other plans
+
+她想让宝玉娶另一个女孩
+tā xiǎng ràng bǎo yù qù ling yī ge nǚ hái
+She wanted Baoyu to marry another girl
+
+宝玉坚决地拒绝了
+bǎo yù jiān jué de jù jué le
+Baoyu firmly refused`
+                    },
+                    {
+                        title: 'A Test of Faith',
+                        content: `为了证明自己的爱
+wèi le zhèng míng zì jǐ de ài
+To prove his love
+
+宝玉决定逃离这个家庭
+bǎo yù jué dìng táo lí zhè ge jiā tíng
+Baoyu decided to leave the family
+
+黛玉哭着劝阻他
+dài yù kū zhe quàn zǔ tā
+Daiyu wept and tried to stop him
+
+但宝玉的决心已经不可改变
+dàn bǎo yù de jué xīn yǐ jīng bù kě gǎi biàn
+But Baoyu's determination was unshakeable`
+                    },
+                    {
+                        title: 'The Journey Begins',
+                        content: `宝玉开始了他的漫长旅程
+bǎo yù kāi shǐ le tā de màn cháng lǚ chéng
+Baoyu began his long journey
+
+他踏过山河，跨越千里
+tā tà guò shān hé, kuà yuè qiān lǐ
+He crossed mountains and rivers, spanning thousands of miles
+
+每一步都充满了对黛玉的思念
+měi yī bù dōu chōng mǎn le duì dài yù de sī niàn
+Each step was filled with longing for Daiyu
+
+他发誓一定会回来
+tā fā shì yī dìng huì huī lái
+He swore he would return`
+                    },
+                    {
+                        title: 'Letters in the Wind',
+                        content: `黛玉每天都在等信
+dài yù měi tiān dōu zài děnɡ xìn
+Daiyu waited for letters every day
+
+宝玉给她写了许多封信
+bǎo yù gěi tā xiě le xǔ duō fēng xìn
+Baoyu wrote her many letters
+
+每一封信都诉说着相思之苦
+měi yī fēng xìn dōu sù shuō zhe xiāng sī zhī kǔ
+Each letter spoke of longing
+
+黛玉将这些信珍藏在心间
+dài yù jiāng zhè xiē xìn zhēn cáng zài xīn jiān
+Daiyu treasured these letters in her heart`
+                    },
+                    {
+                        title: 'The Return',
+                        content: `三年后，宝玉终于回来了
+sān nián hòu, bǎo yù zhōng yú huī lái le
+Three years later, Baoyu finally returned
+
+黛玉从远处看到了他
+dài yù cóng yuǎn chǔ kàn dào le tā
+Daiyu saw him from afar
+
+她的眼泪不禁流了下来
+tā de yǎn lèi bù jìn liú le xià lái
+Tears flowed involuntarily from her eyes
+
+两人紧紧地拥抱在一起
+liǎng rén jǐn jǐn de yōng bào zài yī qǐ
+The two held each other tightly`
+                    },
+                    {
+                        title: 'Reconciliation with Family',
+                        content: `宝玉的坚持感动了家族
+bǎo yù de jiān chí gǎn dòng le jiā zú
+Baoyu's persistence touched the family
+
+老太太最终同意了他们的婚事
+lǎo tài tai zuì zhōng tóng yì le tā men de hūn shì
+The grandmother finally agreed to their marriage
+
+荣国府举行了隆重的婚礼
+róng guó fǔ jǔ xíng le lóng zhòng de hūn lǐ
+The Rong Mansion held a grand wedding
+
+所有的人都为他们的爱情感到高兴
+suǒ yǒu de rén dōu wèi tā men de ài qíng gǎn dào gāo xìng
+Everyone was happy for their love`
+                    },
+                    {
+                        title: 'A New Beginning',
+                        content: `婚礼后，宝玉和黛玉开始了新的生活
+hūn lǐ hòu, bǎo yù hé dài yù kāi shǐ le xīn de shēng huó
+After the wedding, Baoyu and Daiyu began a new life
+
+他们在大观园里种下了新的希望
+tā men zài dà guān yuán lǐ zhòng xià le xīn de xī wàng
+They planted new hope in the Grand View Garden
+
+春天又来了，花园里充满了生机
+chūn tiān yòu lái le, huā yuán lǐ chōng mǎn le shēng jī
+Spring came again, and the garden was full of life
+
+他们的故事将继续下去
+tā men de gù shì jiāng jì xù xià qù
+Their story would continue`
+                    }
+                ];
+
+                chapters.forEach(chap => {
+                    app.addChapter(novel.id, chap.title, chap.content);
+                });
 
                 app.selectNovel(0);
             }
